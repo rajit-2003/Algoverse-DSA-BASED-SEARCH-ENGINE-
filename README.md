@@ -2,7 +2,7 @@
 
 A comprehensive search engine for data structures and algorithms, built with React, TypeScript, and Tailwind CSS.
 
-## 📋 Features
+<!-- ## 📋 Features
 
 - **Search Engine**: Find algorithms and data structures by name, category, or complexity
 - **Detailed Information**: Access comprehensive details on time/space complexity, implementation, and use cases
@@ -116,10 +116,3 @@ Currently, the app uses mock data. In a production environment, this would be re
 - Create a community section for discussions
 - Add a feature to save favorite algorithms
 
-## 📄 License
-
-MIT License
-
----
-
-Made with ❤️ by DSA Search Engine Team
