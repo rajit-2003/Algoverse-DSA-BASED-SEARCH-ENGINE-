@@ -181,16 +181,4 @@ Please follow the existing code style and add clear commit messages.
 
 ---
 
-## 📄 License
 
-This project is open source. Add your preferred license (e.g., MIT) in `LICENSE`.
-
----
-
-## 📬 Contact
-
-If you have questions or want to collaborate, open an issue or reach out to the maintainer via the repository profile.
-
----
-
-*Made with ❤️ — DSA Search Engine*
