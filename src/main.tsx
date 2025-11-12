@@ -8,6 +8,10 @@ import { AuthProvider } from './context/AuthContext'
 
 const { StrictMode } = React;
 
+console.log('Google Client ID:', import.meta.env.VITE_GOOGLE_CLIENT_ID);
+
+
+
 // Client ID from Google OAuth (from environment variable)
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
