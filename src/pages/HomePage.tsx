@@ -25,8 +25,17 @@ const HomePage: React.FC<HomePageProps> = ({ onPlatformSelect }) => {
         className="py-6 text-sm font-medium tracking-wide text-center w-full bg-[#0f172a]/90 border-t border-gray-800/50"
       >
         <span className="bg-clip-text text-transparent bg-gradient-to-r from-gray-200 to-gray-400">
-          Made with <span className="text-red-500 animate-pulse">♥</span> by <span className="text-indigo-400 hover:text-indigo-300 transition-colors duration-300 cursor-pointer">Reeck</span>
-        </span>
+  Made with <span className="text-red-500 animate-pulse">♥</span> by 
+  <a 
+    href="https://github.com/rajit-2003/Algoverse-DSA-BASED-SEARCH-ENGINE-" 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    className="text-indigo-400 hover:text-indigo-300 transition-colors duration-300 cursor-pointer ml-1"
+  >
+    Rajit
+  </a>
+</span>
+
       </motion.div>
     </div>
   );
