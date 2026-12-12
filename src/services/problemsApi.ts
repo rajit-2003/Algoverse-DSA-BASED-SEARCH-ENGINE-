@@ -21,7 +21,7 @@ export const fetchLeetcodeProblems = async (): Promise<ProblemsResponse> => {
     }
 
     try {
-        const response = await fetch('/data/leetcode_problems.json');
+        const response = await fetch(`${import.meta.env.BASE_URL}data/leetcode_problems.json`);
         if (!response.ok) {
             throw new Error(`Failed to fetch LeetCode problems: ${response.statusText}`);
         }
@@ -58,7 +58,7 @@ export const fetchCodeforcesProblems = async (): Promise<ProblemsResponse> => {
     }
 
     try {
-        const response = await fetch('/data/codeforces_problems.json');
+        const response = await fetch(`${import.meta.env.BASE_URL}data/codeforces_problems.json`);
         if (!response.ok) {
             throw new Error(`Failed to fetch Codeforces problems: ${response.statusText}`);
         }
@@ -102,7 +102,7 @@ export const fetchCodechefProblems = async (): Promise<ProblemsResponse> => {
     }
 
     try {
-        const response = await fetch('/data/codechef_problems.json');
+        const response = await fetch(`${import.meta.env.BASE_URL}data/codechef_problems.json`);
         if (!response.ok) {
             throw new Error(`Failed to fetch CodeChef problems: ${response.statusText}`);
         }

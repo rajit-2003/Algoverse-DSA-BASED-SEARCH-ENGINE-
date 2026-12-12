@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { HomeIcon, SettingsIcon, ProblemsetIcon, SearchIcon, PlusIcon } from '../components/icons/Icons';
 import { useAuth } from '../context/AuthContext';
+import { AUTH_ENABLED } from '../config';
 
 interface SidebarProps {
     isOpen: boolean;
@@ -98,7 +99,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, toggleSidebar }) => {
                         >
                             Sign Out
                         </button>
-                    ) : (
+                    ) : AUTH_ENABLED && (
                         <button
                             className="w-full px-4 py-2 text-white bg-indigo-600 hover:bg-indigo-700 rounded-md"
                             onClick={() => {

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { AUTH_ENABLED } from '../config';
 
 // Typing animation functions
 const typingTexts = [
@@ -95,7 +96,7 @@ const HeroSection: React.FC = () => {
                         <motion.button 
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.98 }}
-                            onClick={() => navigate('/signin')}
+                            onClick={() => navigate(AUTH_ENABLED ? '/signin' : '/problemset')}
                             className="px-8 py-3 bg-gradient-to-r from-indigo-600 to-blue-600 rounded-lg shadow-lg hover:shadow-indigo-500/30 transition-all duration-300 text-white font-semibold relative overflow-hidden group"
                         >
                             <span className="relative z-10">Get Started</span>

@@ -2,11 +2,14 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import type { GoogleUser } from '../services/googleAuthService';
+import { AUTH_ENABLED } from '../config';
 
 const GoogleSignIn: React.FC = () => {
   const { currentUser, loading, signOut } = useAuth();
   const navigate = useNavigate();
   const [isSigningOut, setIsSigningOut] = useState(false);
+
+  if (!AUTH_ENABLED && !currentUser) return null;
 
   const handleAuth = async () => {
     if (!currentUser) {

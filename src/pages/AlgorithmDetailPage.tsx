@@ -31,7 +31,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
           </div>
           <button 
             className="mt-4 px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-500 transition-colors"
-            onClick={() => window.location.href = '/algorithms'}
+            onClick={() => window.location.href = `${import.meta.env.BASE_URL}algorithms`}
           >
             Return to Algorithms
           </button>
