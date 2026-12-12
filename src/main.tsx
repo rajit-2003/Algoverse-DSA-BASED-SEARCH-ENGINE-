@@ -5,6 +5,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google'
 import './index.css'
 import router from './router'
 import { AuthProvider } from './context/AuthContext'
+import { AUTH_ENABLED } from './config'
 
 const { StrictMode } = React;
 
@@ -16,10 +17,16 @@ const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+    {AUTH_ENABLED ? (
+      <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+        <AuthProvider>
+          <RouterProvider router={router} />
+        </AuthProvider>
+      </GoogleOAuthProvider>
+    ) : (
       <AuthProvider>
         <RouterProvider router={router} />
       </AuthProvider>
-    </GoogleOAuthProvider>
+    )}
   </StrictMode>,
 )

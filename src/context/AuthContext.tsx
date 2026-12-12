@@ -3,6 +3,18 @@ import { useGoogleLogin, googleLogout } from '@react-oauth/google';
 import type { TokenResponse } from '@react-oauth/google';
 import { getGoogleUserInfo, storeUserSession, getStoredUser, clearUserSession } from '../services/googleAuthService';
 import type { GoogleUser } from '../services/googleAuthService';
+import { AUTH_ENABLED } from '../config';
+
+// Without a Google client ID the GSI library throws on init, so swap in a no-op.
+// AUTH_ENABLED is a build-time constant, so the hook call order never changes.
+type LoginOptions = {
+  onSuccess: (tokenResponse: TokenResponse) => void | Promise<void>;
+  onError?: (errorResponse: unknown) => void;
+};
+const useNoGoogleLogin = (options: LoginOptions) => () => {
+  options.onError?.({ error: 'Sign-in is not configured' });
+};
+const useLogin = (AUTH_ENABLED ? useGoogleLogin : useNoGoogleLogin) as (options: LoginOptions) => () => void;
 
 const { createContext, useContext, useState, useEffect } = React;
 
@@ -53,7 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   // Configure Google Login
-  const googleLogin = useGoogleLogin({
+  const googleLogin = useLogin({
     onSuccess: async (tokenResponse: TokenResponse) => {
       try {
         setLoading(true);
@@ -128,7 +140,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       setLoading(true);
       // Sign out from Google OAuth
-      googleLogout();
+      if (AUTH_ENABLED) googleLogout();
       // Clear local storage
       clearUserSession();
       // Update state
